@@ -33,7 +33,6 @@ jobs:
       matrix:
         include:
           - target: self
-          - target: "DswithAnn/DswithAnn.github.io"
     
     steps:
       - name: Checkout
