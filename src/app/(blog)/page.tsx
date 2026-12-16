@@ -19,7 +19,7 @@ export default async function HomePage() {
         <div className="container mx-auto px-4 pt-16 pb-16 md:pt-24 md:pb-24">
           <div className="max-w-4xl">
             {/* Badge */}
-            <span className="gs-pill is-forged">Automation Expert &amp; Technology Thought Leader</span>
+            <span className="gs-pill is-forged">Researcher and AI systems builder · notes on automation, DevOps and tools</span>
 
             {/* Chapter VI opening line (family N.2) */}
             <div className="mt-6 mb-8">
@@ -284,7 +284,7 @@ export default async function HomePage() {
             {/* Social Links */}
             <div className="flex items-center justify-center gap-3 mb-8">
               {[
-                { href: 'https://github.com/AnnNaserNabil', label: 'GitHub', Icon: Github },
+                { href: 'https://github.com/nabil0x', label: 'GitHub', Icon: Github },
                 { href: 'https://x.com/ann_naser', label: 'Twitter', Icon: Twitter },
                 { href: 'https://linkedin.com/in/ann-naser-nabil', label: 'LinkedIn', Icon: Linkedin },
               ].map(({ href, label, Icon }) => (
