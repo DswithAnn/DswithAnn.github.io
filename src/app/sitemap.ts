@@ -1,13 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { getAllPosts } from '@/lib/posts';
+import { getAllPosts, getAllTags } from '@/lib/posts';
 
 export const dynamic = 'force-static';
 
 const SITE_URL = 'https://nabil.iam.bd';
 
-// Per-tag pages (/tags/<tag>/) are not statically exported, so only the
-// tags index is listed.
-const STATIC_PAGES = ['/', '/blog/', '/tags/', '/about/', '/search/'];
+const STATIC_PAGES = ['/', '/blog/', '/tags/', '/about/', '/search/', '/privacy/', '/terms/'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = STATIC_PAGES.map((path) => ({
@@ -19,5 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(post.updated || post.date),
   }));
 
-  return [...pages, ...posts];
+  // one page per tag, exported by tags/[...tag] (nested tags keep their slashes)
+  const tags: MetadataRoute.Sitemap = getAllTags().map((t) => ({
+    url: `${SITE_URL}/tags/${t.name.split('/').map(encodeURIComponent).join('/')}/`,
+  }));
+
+  return [...pages, ...posts, ...tags];
 }
