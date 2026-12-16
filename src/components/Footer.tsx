@@ -49,6 +49,16 @@ export default function Footer() {
               >
                 <Linkedin className="w-5 h-5" />
               </a>
+              <a
+                href="https://glyphsmith.dev/"
+                target="_blank"
+                rel="me noopener"
+                className="text-text-tertiary hover:text-text-primary transition-colors"
+                aria-label="Glyphsmith"
+                title="Glyphsmith — my research & engineering practice"
+              >
+                <svg viewBox="-42 0 210 210" fill="currentColor" className="w-5 h-5" aria-hidden="true"><path d="M0 63L84 147L63 168L42 147L42 115.5L36.75 110.25L0 147L63 210L126 147L42 63L63 42L84 63L84 94.5L89.25 99.75L126 63L63 0Z" /></svg>
+              </a>
               <Link
                 href="/feed.xml"
                 className="text-text-tertiary hover:text-text-primary transition-colors"
