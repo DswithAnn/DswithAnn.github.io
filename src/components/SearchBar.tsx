@@ -80,7 +80,7 @@ export default function SearchBar({ onSearch, variant = 'inline', placeholder = 
       <>
         <button
           onClick={() => setIsOpen(true)}
-          className="p-2 text-text-secondary hover:text-text-primary hover:bg-surface-hover rounded-lg transition-colors"
+          className="nb-icon-btn"
           aria-label="Search"
         >
           <Search className="w-5 h-5" />
@@ -89,7 +89,7 @@ export default function SearchBar({ onSearch, variant = 'inline', placeholder = 
         {isOpen && (
           <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-background/80 backdrop-blur-sm">
             <div className="w-full max-w-2xl animate-slide-down">
-              <div className="relative bg-surface border border-surface-border rounded-xl shadow-2xl overflow-hidden">
+              <div className="relative bg-surface border border-surface-border overflow-hidden">
                 <form onSubmit={handleSubmit} className="flex items-center gap-4 p-4 border-b border-surface-border">
                   <Search className="w-5 h-5 text-text-tertiary flex-shrink-0" />
                   <input
@@ -117,13 +117,13 @@ export default function SearchBar({ onSearch, variant = 'inline', placeholder = 
                       <button
                         key={result.slug}
                         onClick={() => handleResultClick(result.slug)}
-                        className="w-full text-left p-4 rounded-lg hover:bg-surface-hover transition-colors"
+                        className="w-full text-left p-4 hover:bg-surface-hover transition-colors"
                       >
                         <h4 className="font-medium text-text-primary mb-1">{result.title}</h4>
                         <p className="text-sm text-text-secondary line-clamp-2">{result.excerpt}</p>
                         <div className="flex items-center gap-2 mt-2">
                           {result.tags.slice(0, 3).map((tag) => (
-                            <span key={tag} className="text-xs text-primary-400">#{tag}</span>
+                            <span key={tag} className="text-xs text-accent">#{tag}</span>
                           ))}
                         </div>
                       </button>
@@ -139,7 +139,7 @@ export default function SearchBar({ onSearch, variant = 'inline', placeholder = 
 
                 {isLoading && (
                   <div className="p-8 text-center">
-                    <div className="inline-block w-6 h-6 border-2 border-primary-500 border-t-transparent rounded-full animate-spin" />
+                    <div className="inline-block w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
                   </div>
                 )}
               </div>
@@ -182,7 +182,7 @@ export default function SearchBar({ onSearch, variant = 'inline', placeholder = 
         </div>
 
         {isOpen && results.length > 0 && (
-          <div className="absolute top-full left-0 right-0 mt-2 bg-surface border border-surface-border rounded-xl shadow-xl overflow-hidden animate-slide-down z-50">
+          <div className="absolute top-full left-0 right-0 mt-2 bg-surface border border-surface-border overflow-hidden animate-slide-down z-50">
             <div className="max-h-80 overflow-y-auto">
               {results.slice(0, 5).map((result) => (
                 <button
@@ -198,7 +198,7 @@ export default function SearchBar({ onSearch, variant = 'inline', placeholder = 
             {results.length > 5 && (
               <button
                 onClick={() => router.push(`/search?q=${encodeURIComponent(query)}`)}
-                className="w-full flex items-center justify-center gap-2 p-3 text-sm text-primary-400 hover:bg-surface-hover transition-colors border-t border-surface-border"
+                className="w-full flex items-center justify-center gap-2 p-3 text-sm text-accent hover:bg-surface-hover transition-colors border-t border-surface-border"
               >
                 View all results
                 <ArrowRight className="w-4 h-4" />

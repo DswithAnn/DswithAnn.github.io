@@ -6,23 +6,15 @@ import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { Menu, X, Search, Moon, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { HERE } from '@/lib/family';
+import { Glyph } from './Family';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { setTheme, resolvedTheme } = useTheme();
   const pathname = usePathname();
   const currentTheme = mounted ? resolvedTheme : 'dark';
-
-  // Handle scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Handle theme toggle
   const toggleTheme = () => {
@@ -41,53 +33,37 @@ export default function Header() {
     { href: '/about', label: 'About' },
   ];
 
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
+
   return (
-    <header
-      className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        isScrolled
-          ? 'bg-background/80 backdrop-blur-md border-b border-surface-border shadow-lg'
-          : 'bg-transparent'
-      )}
-    >
+    <header className="nb-header fixed top-0 left-0 right-0 z-50">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-xl md:text-2xl font-heading font-bold gradient-text transition-transform group-hover:scale-105">
-              Ann Naser Nabil
+        <div className="flex items-center justify-between gap-2 h-16">
+          {/* Family lockup: gold S (the hub), the site name, the chapter mark */}
+          <div className="gs-lockup">
+            <a className="gs-lockup__s" href="https://glyphsmith.dev/" rel="me" aria-label="Glyphsmith: the hub and the last chapter">
+              <Glyph />
+            </a>
+            <Link className="gs-lockup__name" href="/">Ann Naser Nabil</Link>
+            <span className="gs-chmark">
+              <b>Ch. {HERE.numeral}</b>
+              <span className="gs-chmark__t"> · {HERE.chapterTitle}</span>
             </span>
-          </Link>
+          </div>
 
           {/* Desktop Navigation & Actions */}
           <div className="flex items-center gap-4 md:gap-8">
-            <nav className="hidden md:flex items-center gap-8">
+            <nav className="nb-nav hidden md:flex items-center gap-8" aria-label="Main">
               {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    'text-sm font-medium transition-colors relative',
-                    pathname === link.href
-                      ? 'text-primary-400'
-                      : 'text-text-secondary hover:text-text-primary'
-                  )}
-                >
+                <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
                   {link.label}
-                  {pathname === link.href && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary-500 rounded-full" />
-                  )}
                 </Link>
               ))}
             </nav>
 
-            <div className="flex items-center gap-2 md:gap-4">
+            <div className="flex items-center">
               {/* Search */}
-              <Link
-                href="/search"
-                className="p-2 text-text-secondary hover:text-text-primary hover:bg-surface-hover rounded-lg transition-colors"
-                aria-label="Search"
-              >
+              <Link href="/search" className="nb-icon-btn" aria-label="Search">
                 <Search className="w-5 h-5" />
               </Link>
 
@@ -95,31 +71,24 @@ export default function Header() {
               <button
                 onClick={toggleTheme}
                 disabled={!mounted}
-                className="p-2 text-text-secondary hover:text-text-primary hover:bg-surface-hover rounded-lg transition-colors disabled:opacity-50"
+                className="nb-icon-btn disabled:opacity-50"
                 aria-label="Toggle theme"
               >
                 {mounted ? (
-                  currentTheme === 'dark' ? (
-                    <Sun className="w-5 h-5" />
-                  ) : (
-                    <Moon className="w-5 h-5" />
-                  )
+                  currentTheme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />
                 ) : (
-                  <div className="w-5 h-5" /> // Placeholder
+                  <span className="w-5 h-5" />
                 )}
               </button>
 
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden p-2 text-text-secondary hover:text-text-primary hover:bg-surface-hover rounded-lg transition-colors"
+                className="nb-icon-btn md:hidden"
                 aria-label="Toggle menu"
+                aria-expanded={isMenuOpen}
               >
-                {isMenuOpen ? (
-                  <X className="w-5 h-5" />
-                ) : (
-                  <Menu className="w-5 h-5" />
-                )}
+                {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
@@ -129,22 +98,17 @@ export default function Header() {
       {/* Mobile Menu */}
       <div
         className={cn(
-          'md:hidden border-t border-surface-border bg-background-secondary transition-all duration-300 overflow-hidden',
-          isMenuOpen ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'
+          'md:hidden border-t border-surface-border bg-background-secondary overflow-hidden transition-[max-height,opacity] duration-200',
+          isMenuOpen ? 'max-h-72 opacity-100' : 'max-h-0 opacity-0 invisible'
         )}
       >
-        <nav className="container mx-auto px-4 py-4 flex flex-col gap-2">
+        <nav className="nb-nav container mx-auto px-4 py-2 flex flex-col" aria-label="Main">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setIsMenuOpen(false)}
-              className={cn(
-                'px-4 py-3 rounded-lg text-sm font-medium transition-colors',
-                pathname === link.href
-                  ? 'bg-primary-600/10 text-primary-400'
-                  : 'text-text-secondary hover:text-text-primary hover:bg-surface-hover'
-              )}
+              aria-current={isActive(link.href) ? 'page' : undefined}
             >
               {link.label}
             </Link>

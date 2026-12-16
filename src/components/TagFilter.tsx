@@ -72,24 +72,25 @@ export default function TagFilter({
             placeholder="Search tags..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="input-field text-sm pl-4 pr-10 py-2"
+            className="input-field text-sm"
+            aria-label="Search tags"
           />
         </div>
       )}
 
       {/* Tag list */}
-      <div className="space-y-2">
+      <div className="flex flex-col gap-1">
         <button
           onClick={() => handleTagClick(null)}
           className={cn(
-            'w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200',
+            'nb-filter',
             selectedTag === null
-              ? 'bg-primary-600/10 text-primary-400 border border-primary-500/30'
-              : 'bg-surface text-text-secondary hover:bg-surface-hover hover:text-text-primary border border-surface-border'
+              ? 'is-on'
+              : ''
           )}
         >
           <span>All Posts</span>
-          <span className="text-xs opacity-60">
+          <span className="nb-filter__n">
             {totalCount ?? tags.reduce((acc, tag) => acc + tag.count, 0)}
           </span>
         </button>
@@ -99,14 +100,14 @@ export default function TagFilter({
             key={tag.name}
             onClick={() => handleTagClick(tag.name)}
             className={cn(
-              'w-full flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200',
+              'nb-filter',
               selectedTag === tag.name
-                ? 'bg-primary-600/10 text-primary-400 border border-primary-500/30'
-                : 'bg-surface text-text-secondary hover:bg-surface-hover hover:text-text-primary border border-surface-border'
+                ? 'is-on'
+                : ''
             )}
           >
-            <span>#{tag.name}</span>
-            <span className="text-xs opacity-60">{tag.count}</span>
+            <span>{tag.name}</span>
+            <span className="nb-filter__n">{tag.count}</span>
           </button>
         ))}
       </div>

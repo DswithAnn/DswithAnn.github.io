@@ -41,10 +41,10 @@ function SearchContentInner({ allPosts }: SearchContentProps) {
     return (
         <div className="container mx-auto px-4 py-12">
             <div className="max-w-3xl mb-12">
-                <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-text-primary mb-4">
+                <h1 className="nb-title mb-4">
                     Search
                 </h1>
-                <p className="text-text-secondary text-lg mb-8">
+                <p className="nb-lede mb-8">
                     Find articles, tutorials, and insights across our blog.
                 </p>
 
@@ -54,7 +54,7 @@ function SearchContentInner({ allPosts }: SearchContentProps) {
             <div className="py-8">
                 {query && (
                     <div className="mb-8">
-                        <p className="text-text-tertiary">
+                        <p className="nb-meta">
                             {results.length > 0
                                 ? `Found ${results.length} result${results.length !== 1 ? 's' : ''} for "${query}"`
                                 : `No results found for "${query}"`

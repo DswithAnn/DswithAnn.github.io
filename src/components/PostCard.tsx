@@ -1,10 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { Calendar, Clock, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PostMeta } from '@/types/blog';
-import { formatDate } from '@/lib/utils';
-import { cn } from '@/lib/utils';
+import { formatDate, cn } from '@/lib/utils';
 
 interface PostCardProps {
   post: PostMeta;
@@ -23,71 +22,52 @@ function getImagePath(imagePath: string | undefined): string | undefined {
   return `${basePath}${imagePath}`;
 }
 
+/** A tag struck as a stamp; links to its page on the die rack. */
+export function TagStamp({ tag, className }: { tag: string; className?: string }) {
+  return (
+    <Link href={`/tags/${tag}`} className={cn('gs-stamp gs-stamp--wide nb-die', className)}>
+      {tag}
+    </Link>
+  );
+}
+
+const fallback = (title: string) =>
+  'https://placehold.co/1200x630/1B1F2A/F2E2A2?text=' + encodeURIComponent(title.substring(0, 30));
+
+function Meta({ date, readingTime }: { date: string; readingTime: number }) {
+  return (
+    <p className="nb-meta flex flex-wrap items-center gap-x-3 gap-y-1">
+      <time dateTime={date}>{formatDate(date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingTime} min read</span>
+    </p>
+  );
+}
+
 export default function PostCard({ post, variant = 'default' }: PostCardProps) {
   const { slug, title, date, tags, excerpt, coverImage, readingTime } = post;
   const imagePath = getImagePath(coverImage);
 
   if (variant === 'featured') {
     return (
-      <article className="group relative overflow-hidden rounded-2xl bg-surface border border-surface-border card-hover">
-        {imagePath ? (
-          <div className="absolute inset-0">
-            <img
-              src={imagePath}
-              alt={title}
-              className="w-full h-full object-cover opacity-30 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500"
-              onError={(e) => {
-                // Fallback to placeholder if image fails to load
-                e.currentTarget.src = 'https://placehold.co/1200x630/18181b/2dd4bf?text=' + encodeURIComponent(title.substring(0, 30));
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-          </div>
-        ) : (
-          <div className="absolute inset-0 bg-gradient-to-br from-primary-900/30 to-secondary-900/30" />
-        )}
-        
-        <div className="relative p-6 md:p-8 lg:p-10">
-          <div className="flex flex-wrap gap-2 mb-4">
-            {tags.slice(0, 3).map((tag) => (
-              <Link
-                key={tag}
-                href={`/tags/${tag}`}
-                className="tag text-xs px-2 py-1"
-              >
-                {tag}
-              </Link>
-            ))}
-          </div>
-
-          <Link href={`/blog/${slug}`}>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-heading font-bold text-text-primary mb-4 group-hover:text-primary-400 transition-colors line-clamp-2">
-              {title}
-            </h2>
+      <article className="gs-plate nb-card nb-card--feature">
+        {imagePath && (
+          <Link href={`/blog/${slug}`} className="nb-card__cover md:w-1/2 md:border-b-0 md:border-r" tabIndex={-1} aria-hidden="true">
+            <img src={imagePath} alt="" onError={(e) => { e.currentTarget.src = fallback(title); }} />
           </Link>
-
-          <p className="text-text-secondary mb-6 line-clamp-2 max-w-2xl">
-            {excerpt}
-          </p>
-
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4 text-sm text-text-tertiary">
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4" />
-                {formatDate(date)}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4" />
-                {readingTime} min read
-              </span>
-            </div>
-
-            <Link
-              href={`/blog/${slug}`}
-              className="inline-flex items-center gap-2 text-primary-400 font-medium group/btn hover:text-primary-300 transition-colors"
-            >
-              Read more
-              <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+        )}
+        <div className="flex flex-col gap-4 p-6 md:p-8 md:w-1/2">
+          <div className="flex flex-wrap gap-2">
+            {tags.slice(0, 3).map((tag) => <TagStamp key={tag} tag={tag} />)}
+          </div>
+          <h2 className="nb-card__title nb-h2">
+            <Link href={`/blog/${slug}`}>{title}</Link>
+          </h2>
+          <p className="text-text-secondary line-clamp-3">{excerpt}</p>
+          <div className="mt-auto flex items-center justify-between gap-4">
+            <Meta date={date} readingTime={readingTime} />
+            <Link href={`/blog/${slug}`} className="nb-more">
+              Read more <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
@@ -97,95 +77,52 @@ export default function PostCard({ post, variant = 'default' }: PostCardProps) {
 
   if (variant === 'compact') {
     return (
-      <article className="group p-4 rounded-xl bg-surface border border-surface-border card-hover">
-        <Link href={`/blog/${slug}`}>
-          <h3 className="font-heading font-semibold text-text-primary mb-2 group-hover:text-primary-400 transition-colors line-clamp-2">
-            {title}
-          </h3>
-        </Link>
-        <div className="flex items-center gap-3 text-xs text-text-tertiary">
-          <span className="flex items-center gap-1">
-            <Calendar className="w-3 h-3" />
-            {formatDate(date)}
-          </span>
-          <span className="flex items-center gap-1">
-            <Clock className="w-3 h-3" />
-            {readingTime} min
-          </span>
-        </div>
+      <article className="gs-plate nb-card p-4 gap-2">
+        <h3 className="nb-card__title nb-h3 line-clamp-2">
+          <Link href={`/blog/${slug}`}>{title}</Link>
+        </h3>
+        <Meta date={date} readingTime={readingTime} />
       </article>
     );
   }
 
   // Default variant
   return (
-    <article className="group flex flex-col h-full rounded-xl bg-surface border border-surface-border overflow-hidden card-hover">
-      {imagePath ? (
-        <Link href={`/blog/${slug}`} className="relative block overflow-hidden aspect-video">
+    <article className="gs-plate nb-card">
+      <Link href={`/blog/${slug}`} className="nb-card__cover" tabIndex={-1} aria-hidden="true">
+        {imagePath ? (
           <img
             src={imagePath}
-            alt={title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            alt=""
             loading="lazy"
-            onError={(e) => {
-              // Fallback to placeholder if image fails to load
-              e.currentTarget.src = 'https://placehold.co/1200x630/18181b/2dd4bf?text=' + encodeURIComponent(title.substring(0, 30));
-            }}
+            onError={(e) => { e.currentTarget.src = fallback(title); }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        </Link>
-      ) : (
-        // Fallback when no coverImage is provided
-        <Link href={`/blog/${slug}`} className="relative block overflow-hidden aspect-video bg-gradient-to-br from-primary-900/20 to-secondary-900/20">
-          <div className="absolute inset-0 flex items-center justify-center p-6">
-            <h3 className="font-heading font-bold text-text-primary/20 text-center line-clamp-3">
-              {title}
-            </h3>
-          </div>
-        </Link>
-      )}
+        ) : (
+          <span className="flex h-full items-center justify-center p-6 text-center nb-h3 line-clamp-3" style={{ color: 'var(--text-tertiary)' }}>
+            {title}
+          </span>
+        )}
+      </Link>
 
-      <div className="flex flex-col flex-grow p-5">
-        <div className="flex flex-wrap gap-2 mb-3">
-          {tags.slice(0, 3).map((tag) => (
-            <Link
-              key={tag}
-              href={`/tags/${tag}`}
-              className="tag text-xs"
-            >
-              {tag}
-            </Link>
-          ))}
+      <div className="flex flex-col flex-grow gap-3 p-5">
+        <div className="flex flex-wrap gap-2">
+          {tags.slice(0, 3).map((tag) => <TagStamp key={tag} tag={tag} />)}
         </div>
 
-        <Link href={`/blog/${slug}`}>
-          <h3 className="font-heading font-semibold text-lg text-text-primary mb-2 group-hover:text-primary-400 transition-colors line-clamp-2">
-            {title}
-          </h3>
-        </Link>
+        <h3 className="nb-card__title nb-h3 line-clamp-2">
+          <Link href={`/blog/${slug}`}>{title}</Link>
+        </h3>
 
-        <p className="text-text-secondary text-sm mb-4 line-clamp-2 flex-grow">
-          {excerpt}
-        </p>
+        <p className="nb-small line-clamp-3 flex-grow">{excerpt}</p>
 
-        <div className="flex items-center justify-between pt-4 border-t border-surface-border mt-auto">
-          <div className="flex items-center gap-3 text-xs text-text-tertiary">
-            <span className="flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5" />
-              {formatDate(date)}
-            </span>
-            <span className="flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" />
-              {readingTime} min
-            </span>
-          </div>
-
+        <div className="flex items-center justify-between pt-3 mt-1" style={{ borderTop: '1px solid var(--surface-border)' }}>
+          <Meta date={date} readingTime={readingTime} />
           <Link
             href={`/blog/${slug}`}
-            className="text-primary-400 hover:text-primary-300 transition-colors"
+            className="nb-more"
             aria-label={`Read more about ${title}`}
           >
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

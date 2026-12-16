@@ -37,6 +37,17 @@ function rehypePrefixPaths() {
 }
 
 /**
+ * The page owns the only <h1> (the post title), so a "# heading" inside a post renders as h2.
+ */
+function rehypeDemoteHeadings() {
+  return (tree: Root) => {
+    visit(tree, 'element', (node: any) => {
+      if (node.tagName === 'h1') node.tagName = 'h2';
+    });
+  };
+}
+
+/**
  * Convert markdown to HTML with syntax highlighting
  */
 export async function markdownToHtml(markdown: string): Promise<string> {
@@ -47,6 +58,7 @@ export async function markdownToHtml(markdown: string): Promise<string> {
       allowDangerousHtml: true,
     })
     .use(rehypePrefixPaths)
+    .use(rehypeDemoteHeadings)
     // @ts-expect-error - rehype-pretty-code types are currently incompatible with unified 11
     .use(rehypePrettyCode, {
       theme: 'github-dark',

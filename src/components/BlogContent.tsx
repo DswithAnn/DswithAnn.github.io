@@ -4,8 +4,8 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { PostMeta, TagInfo } from '@/types/blog';
 import PostList from './PostList';
 import TagFilter from './TagFilter';
-import SearchBar from './SearchBar';
 import { Suspense, useMemo } from 'react';
+import Link from 'next/link';
 
 interface BlogContentProps {
     allPosts: PostMeta[];
@@ -37,7 +37,7 @@ function BlogContentInner({ allPosts, tags }: BlogContentProps) {
             {/* Sidebar - Tags */}
             <aside className="lg:w-64 flex-shrink-0">
                 <div className="sticky top-24">
-                    <h2 className="font-heading font-semibold text-lg text-text-primary mb-4">
+                    <h2 className="nb-kicker mb-4">
                         Filter by Tag
                     </h2>
                     <TagFilter
@@ -54,8 +54,8 @@ function BlogContentInner({ allPosts, tags }: BlogContentProps) {
             <div className="flex-grow">
                 {tag && (
                     <div className="mb-6">
-                        <span className="text-text-tertiary">Showing posts tagged:</span>
-                        <span className="tag tag-active ml-2">#{tag}</span>
+                        <span className="nb-meta">Showing posts tagged:</span>
+                        <Link href={`/tags/${tag}`} className="gs-stamp gs-stamp--wide nb-die ml-2">{tag}</Link>
                     </div>
                 )}
 

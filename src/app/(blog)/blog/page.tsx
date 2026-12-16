@@ -10,18 +10,18 @@ export default async function BlogPage() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <section className="bg-background-secondary border-b border-surface-border">
+      <section className="border-b border-surface-border">
         <div className="container mx-auto px-4 py-12 md:py-16">
           <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-text-primary mb-4">
+            <h1 className="nb-title mb-4">
               Blog
             </h1>
-            <p className="text-text-secondary text-lg mb-8">
+            <p className="nb-lede mb-8">
               Explore our collection of articles, tutorials, and insights on technology and development.
             </p>
 
             {/* Search */}
-            <Suspense fallback={<div className="h-12 bg-surface rounded-lg animate-pulse" />}>
+            <Suspense fallback={<div className="h-11 bg-surface" />}>
               <SearchBar variant="inline" placeholder="Search articles..." />
             </Suspense>
           </div>

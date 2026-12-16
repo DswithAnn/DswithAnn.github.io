@@ -4,13 +4,13 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <section className="bg-background-secondary border-b border-surface-border">
+      <section className="border-b border-surface-border">
         <div className="container mx-auto px-4 py-12 md:py-16">
           <div className="max-w-3xl">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-text-primary mb-6">
+            <h1 className="nb-title mb-6">
               About AutoMation Services
             </h1>
-            <p className="text-xl text-text-secondary">
+            <p className="nb-lede">
               Insights on automation and technology by Ann Naser Nabil.
             </p>
           </div>
@@ -23,10 +23,10 @@ export default function AboutPage() {
           <div className="max-w-3xl mx-auto space-y-12">
             {/* About Author */}
             <div>
-              <h2 className="text-2xl font-heading font-bold text-text-primary mb-4">
+              <h2 className="nb-h2 mb-4">
                 About the Author
               </h2>
-              <p className="text-text-secondary leading-relaxed">
+              <p className="text-text-secondary text-[1.0625rem] leading-relaxed">
                 Hi, I&apos;m Ann Naser Nabil. This blog is my platform for sharing knowledge,
                 insights, and best practices in automation, software development, and technology.
                 I believe in the power of continuous learning and making technical content
@@ -36,7 +36,7 @@ export default function AboutPage() {
 
             {/* What I Cover */}
             <div>
-              <h2 className="text-2xl font-heading font-bold text-text-primary mb-4">
+              <h2 className="nb-h2 mb-4">
                 What I Cover
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -50,12 +50,11 @@ export default function AboutPage() {
                   'Best Practices',
                   'Career Advice',
                 ].map((topic) => (
-                  <div
-                    key={topic}
-                    className="flex items-center gap-3 p-4 rounded-lg bg-surface border border-surface-border"
-                  >
-                    <div className="w-2 h-2 rounded-full bg-primary-500" />
-                    <span className="text-text-primary">{topic}</span>
+                  <div key={topic} className="gs-plate">
+                    <div className="flex items-center gap-3 px-4 py-3">
+                      <span className="gs-heat is-forged" aria-hidden="true" />
+                      <span className="text-text-primary">{topic}</span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -63,7 +62,7 @@ export default function AboutPage() {
 
             {/* Tech Stack */}
             <div>
-              <h2 className="text-2xl font-heading font-bold text-text-primary mb-4">
+              <h2 className="nb-h2 mb-4">
                 Built With
               </h2>
               <p className="text-text-secondary mb-4">
@@ -73,7 +72,7 @@ export default function AboutPage() {
                 {['Next.js 14', 'TypeScript', 'Tailwind CSS', 'React', 'App Router'].map((tech) => (
                   <span
                     key={tech}
-                    className="px-4 py-2 rounded-lg bg-primary-600/10 border border-primary-500/30 text-primary-400 text-sm font-medium"
+                    className="gs-pill is-forged"
                   >
                     {tech}
                   </span>
@@ -83,45 +82,45 @@ export default function AboutPage() {
 
             {/* Contact */}
             <div>
-              <h2 className="text-2xl font-heading font-bold text-text-primary mb-4">
+              <h2 className="nb-h2 mb-4">
                 Get in Touch
               </h2>
               <p className="text-text-secondary mb-6">
                 Have questions, suggestions, or want to contribute? I&apos;d love to hear from you.
               </p>
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-3">
                 <a
                   href="mailto:ann.n.nabil@gmail.com"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface border border-surface-border text-text-secondary hover:text-text-primary hover:border-primary-500/30 transition-colors"
+                  className="btn-secondary"
                 >
-                  <Mail className="w-5 h-5" />
+                  <Mail className="w-4 h-4" aria-hidden="true" />
                   Email Me
                 </a>
                 <a
                   href="https://github.com/AnnNaserNabil"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface border border-surface-border text-text-secondary hover:text-text-primary hover:border-primary-500/30 transition-colors"
+                  className="btn-secondary"
                 >
-                  <Github className="w-5 h-5" />
+                  <Github className="w-4 h-4" aria-hidden="true" />
                   GitHub
                 </a>
                 <a
                   href="https://x.com/ann_naser"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface border border-surface-border text-text-secondary hover:text-text-primary hover:border-primary-500/30 transition-colors"
+                  className="btn-secondary"
                 >
-                  <Twitter className="w-5 h-5" />
+                  <Twitter className="w-4 h-4" aria-hidden="true" />
                   Twitter
                 </a>
                 <a
                   href="https://linkedin.com/in/ann-naser-nabil"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface border border-surface-border text-text-secondary hover:text-text-primary hover:border-primary-500/30 transition-colors"
+                  className="btn-secondary"
                 >
-                  <Linkedin className="w-5 h-5" />
+                  <Linkedin className="w-4 h-4" aria-hidden="true" />
                   LinkedIn
                 </a>
               </div>

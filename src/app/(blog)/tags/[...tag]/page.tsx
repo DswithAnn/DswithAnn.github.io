@@ -35,12 +35,12 @@ export default function TagPage({ params }: TagPageProps) {
     <div className="min-h-screen">
       <section className="border-b border-surface-border">
         <div className="container mx-auto px-4 py-12 md:py-16">
-          <p className="gs-kicker mb-4">
+          <p className="nb-kicker mb-4">
             <Link href="/tags" className="gs-link">The die rack</Link>
             <span aria-hidden="true"> · </span>tag
           </p>
-          <h1 className="gs-stamp gs-stamp--wide gs-die gs-die--title">{name}</h1>
-          <p className="gs-kicker mt-4">
+          <h1 className="gs-stamp gs-stamp--wide nb-die nb-die--title">{name}</h1>
+          <p className="nb-kicker mt-4">
             {posts.length} {posts.length === 1 ? 'post' : 'posts'}
           </p>
         </div>
