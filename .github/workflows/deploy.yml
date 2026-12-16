@@ -72,8 +72,10 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.env.outputs.BASE_PATH }}
           # Title order: 1. Repo Variable, 2. 'Ann Naser Nabil' (default)
           NEXT_PUBLIC_SITE_TITLE: ${{ vars.NEXT_PUBLIC_SITE_TITLE || 'Ann Naser Nabil' }}
-          NEXT_PUBLIC_SITE_DESCRIPTION: ${{ vars.NEXT_PUBLIC_SITE_DESCRIPTION || 'A modern blog platform built with Next.js, TypeScript, and Tailwind CSS' }}
-          NEXT_PUBLIC_SITE_AUTHOR: ${{ vars.NEXT_PUBLIC_SITE_AUTHOR || github.actor }}
+          NEXT_PUBLIC_SITE_DESCRIPTION: ${{ vars.NEXT_PUBLIC_SITE_DESCRIPTION || 'The workshop journal of Ann Naser Nabil: notes on automation, DevOps and the tools I work with.' }}
+          NEXT_PUBLIC_SITE_AUTHOR: ${{ vars.NEXT_PUBLIC_SITE_AUTHOR || 'Ann Naser Nabil' }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://nabil.iam.bd' }}
+          NEXT_PUBLIC_TWITTER_HANDLE: ${{ vars.NEXT_PUBLIC_TWITTER_HANDLE || 'ann_naser' }}
 
       - name: Post-build assets correction
         run: |

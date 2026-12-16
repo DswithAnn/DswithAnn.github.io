@@ -25,11 +25,11 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <p className="max-w-md mb-4" style={{ color: 'var(--gs-fg-2)' }}>
-              Automation expert and technology thought leader.
+              Researcher and AI systems builder.
               Sharing insights, tutorials, and best practices on automation and software development.
             </p>
             <div className="nb-foot-social">
-              <a href="https://github.com/AnnNaserNabil" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <a href="https://github.com/nabil0x" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <Github className="w-5 h-5" />
               </a>
               <a href="https://x.com/ann_naser" target="_blank" rel="noopener noreferrer" aria-label="Twitter">

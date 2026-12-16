@@ -8,7 +8,7 @@ export default function AboutPage() {
         <div className="container mx-auto px-4 py-12 md:py-16">
           <div className="max-w-3xl">
             <h1 className="nb-title mb-6">
-              About AutoMation Services
+              About this journal
             </h1>
             <p className="nb-lede">
               Insights on automation and technology by Ann Naser Nabil.
@@ -27,10 +27,17 @@ export default function AboutPage() {
                 About the Author
               </h2>
               <p className="text-text-secondary text-[1.0625rem] leading-relaxed">
-                Hi, I&apos;m Ann Naser Nabil. This blog is my platform for sharing knowledge,
-                insights, and best practices in automation, software development, and technology.
-                I believe in the power of continuous learning and making technical content
-                accessible to everyone.
+                I&apos;m Ann Naser Nabil, a researcher and AI systems builder in Dhaka. I work where
+                economics meets language: I build datasets and measures that turn news and central-bank
+                text into evidence, mostly in Bangla and for the Global South, and I build the software
+                that puts that kind of work to use.
+              </p>
+              <p className="text-text-secondary text-[1.0625rem] leading-relaxed mt-4">
+                I&apos;m lead technical architect at Doshomik IELTS, an AI engineer at B2G Soft,
+                Research Operation Lead at ResearchDen and lead researcher at LILA Lab, and I&apos;m
+                completing an MSc in Economics at Jahangirnagar University. Glyphsmith is the name I
+                work under: see{' '}
+                <a href="https://glyphsmith.dev/" className="text-accent hover:underline">glyphsmith.dev</a>.
               </p>
             </div>
 
@@ -97,7 +104,7 @@ export default function AboutPage() {
                   Email Me
                 </a>
                 <a
-                  href="https://github.com/AnnNaserNabil"
+                  href="https://github.com/nabil0x"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-secondary"
