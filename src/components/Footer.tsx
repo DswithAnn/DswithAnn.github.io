@@ -96,6 +96,41 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
+            <h3 className="font-heading font-semibold text-text-primary mt-6 mb-4">
+              My other sites
+            </h3>
+            <ul className="space-y-2">
+              <li>
+                <a href="https://glyphsmith.dev/" rel="me" className="text-text-secondary hover:text-primary-400 transition-colors">
+                  glyphsmith.dev
+                </a>
+              </li>
+              <li>
+                <a href="https://ann.iam.bd/" rel="me" className="text-text-secondary hover:text-primary-400 transition-colors">
+                  ann.iam.bd
+                </a>
+              </li>
+              <li>
+                <a href="https://nabil.ami.bd/" rel="me" className="text-text-secondary hover:text-primary-400 transition-colors">
+                  nabil.ami.bd
+                </a>
+              </li>
+              <li>
+                <a href="https://nabil.dev.bd/" rel="me" className="text-text-secondary hover:text-primary-400 transition-colors">
+                  nabil.dev.bd
+                </a>
+              </li>
+              <li>
+                <a href="https://ubermensch.is-a.dev/" rel="me" className="text-text-secondary hover:text-primary-400 transition-colors">
+                  ubermensch.is-a.dev
+                </a>
+              </li>
+              <li>
+                <a href="https://ann-naser-nabil.github.io/" rel="me" className="text-text-secondary hover:text-primary-400 transition-colors">
+                  ann-naser-nabil.github.io
+                </a>
+              </li>
+            </ul>
           </div>
 
           {/* Newsletter */}
