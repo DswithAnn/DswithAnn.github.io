@@ -1,5 +1,5 @@
 ---
-title: 'Predictive Monitoring: Using Automation to Prevent Outages Before They Happen'
+title: 'Predictive Monitoring: Stop Outages Before They Happen'
 date: '2026-03-26'
 tags: ['Monitoring', 'SRE', 'Automation', 'Observability', 'DevOps']
 excerpt: 'Monitoring is more than just looking at graphs. Learn how to use automation, anomaly detection, and self-healing systems to detect issues before they become outages.'
@@ -7,7 +7,7 @@ coverImage: '/images/posts/infrastructure-monitoring.png'
 author: 'Ann Naser Nabil'
 ---
 
-# Predictive Monitoring: Using Automation to Prevent Outages Before They Happen
+# Predictive Monitoring: Stop Outages Before They Happen
 
 The best outage is the one that never happened. Modern monitoring systems use automation and AI to identify potential issues before they escalate into full-blown disasters.
 

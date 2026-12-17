@@ -1,5 +1,5 @@
 ---
-title: 'Social Media for Devs: How to Build Your Personal Brand on Autopilot'
+title: 'Social Media for Devs: Your Personal Brand on Autopilot'
 date: '2026-03-26'
 tags: ['Social Media', 'Developer Brand', 'Automation', 'Content Strategy']
 excerpt: 'A technical approach to social media automation for developers. Build a content pipeline that runs itself while you code, with tools, workflows, and metrics that actually matter for growing your technical brand.'
@@ -7,7 +7,7 @@ coverImage: '/images/posts/social-media-automation.png'
 author: 'Ann Naser Nabil'
 ---
 
-# Social Media for Devs: How to Build Your Personal Brand on Autopilot
+# Social Media for Devs: Your Personal Brand on Autopilot
 
 Here's the uncomfortable truth about developer social media: consistency beats quality. The developer who posts mediocre content daily will build a bigger audience than the one who posts brilliant content monthly.
 
