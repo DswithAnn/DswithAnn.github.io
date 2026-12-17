@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# For AI assistants: a plain-text guide to this journal is at https://nabil.iam.bd/llms.txt (every post in full: https://nabil.iam.bd/llms-full.txt)
 Sitemap: https://nabil.iam.bd/sitemap.xml

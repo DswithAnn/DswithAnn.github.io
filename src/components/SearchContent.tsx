@@ -3,7 +3,6 @@
 import { useSearchParams } from 'next/navigation';
 import { PostMeta } from '@/types/blog';
 import PostList from './PostList';
-import SearchBar from './SearchBar';
 import { Suspense, useMemo } from 'react';
 
 interface SearchContentProps {
@@ -39,18 +38,6 @@ function SearchContentInner({ allPosts }: SearchContentProps) {
     }, [allPosts, query]);
 
     return (
-        <div className="container mx-auto px-4 py-12">
-            <div className="max-w-3xl mb-12">
-                <h1 className="nb-title mb-4">
-                    Search
-                </h1>
-                <p className="nb-lede mb-8">
-                    Find articles, tutorials, and insights across our blog.
-                </p>
-
-                <SearchBar variant="inline" placeholder="Search articles..." />
-            </div>
-
             <div className="py-8">
                 {query && (
                     <div className="mb-8">
@@ -76,13 +63,22 @@ function SearchContentInner({ allPosts }: SearchContentProps) {
                     />
                 )}
             </div>
-        </div>
     );
 }
 
 export default function SearchContent(props: SearchContentProps) {
     return (
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense
+            fallback={
+                <div className="py-8">
+                    <div className="text-center py-16">
+                        <p className="text-text-secondary text-lg">
+                            Enter a search term to find relevant articles.
+                        </p>
+                    </div>
+                </div>
+            }
+        >
             <SearchContentInner {...props} />
         </Suspense>
     );

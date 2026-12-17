@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { SITE_IMAGE } from '@/lib/seo';
 import '@/styles/globals.css';
 
 // Fonts and family tokens come from the vendored Glyphsmith kit (public/glyphsmith/), no Google Fonts.
@@ -30,9 +31,11 @@ export const metadata: Metadata = {
     locale: 'en_US',
     siteName: siteConfig.title,
     description: siteConfig.description,
+    images: [SITE_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
+    images: [SITE_IMAGE.url],
     site: siteConfig.twitter ? `@${siteConfig.twitter.replace('@', '')}` : undefined,
     creator: siteConfig.twitter ? `@${siteConfig.twitter.replace('@', '')}` : undefined,
   },

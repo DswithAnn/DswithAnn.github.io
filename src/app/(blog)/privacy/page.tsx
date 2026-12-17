@@ -1,7 +1,10 @@
-export const metadata = {
-  title: 'Privacy Policy',
+import { pageMeta } from '@/lib/seo';
+
+export const metadata = pageMeta({
+  title: 'Privacy Policy | Ann Naser Nabil',
   description: 'What this blog stores about you: nothing.',
-};
+  path: '/privacy/',
+});
 
 export default function PrivacyPage() {
   return (

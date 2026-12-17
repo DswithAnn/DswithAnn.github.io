@@ -1,7 +1,10 @@
-export const metadata = {
-  title: 'Terms of Service',
+import { pageMeta } from '@/lib/seo';
+
+export const metadata = pageMeta({
+  title: 'Terms of Service | Ann Naser Nabil',
   description: 'How you can use the writing and code on this blog.',
-};
+  path: '/terms/',
+});
 
 export default function TermsPage() {
   return (

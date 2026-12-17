@@ -1,10 +1,19 @@
 import { getAllTags } from '@/lib/posts';
 import DieRack from '@/components/DieRack';
 
-export const metadata = {
-  title: 'The die rack',
-  description: 'Explore posts organized by topic. Find content that matches your interests.',
-};
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbs, pageMeta } from '@/lib/seo';
+
+export const metadata = pageMeta({
+  title: 'The die rack: every tag | Ann Naser Nabil',
+  description: "Explore posts organized by topic. Every tag in Ann Naser Nabil's journal on automation, DevOps and tools.",
+  path: '/tags/',
+});
+
+const LD = breadcrumbs([
+  { name: 'Home', path: '/' },
+  { name: 'The die rack', path: '/tags/' },
+]);
 
 export default async function TagsPage() {
   const tags = getAllTags();
@@ -12,6 +21,7 @@ export default async function TagsPage() {
 
   return (
     <div className="min-h-screen">
+      <JsonLd data={LD} />
       {/* Header */}
       <section className="border-b border-surface-border">
         <div className="container mx-auto px-4 py-12 md:py-16">

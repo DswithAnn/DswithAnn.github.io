@@ -6,6 +6,50 @@ import PostList from '@/components/PostList';
 import DieRack from '@/components/DieRack';
 import { ChapterHandoff, Opening } from '@/components/Family';
 import NewsletterForm from '@/components/NewsletterForm';
+import JsonLd from '@/components/JsonLd';
+import { BLOG_ID, ORG_ID, pageMeta, PERSON_ID, SITE_IMAGE, SITE_NAME, SITE_URL, WEBSITE_ID } from '@/lib/seo';
+
+const DESCRIPTION = 'The workshop journal of Ann Naser Nabil: notes on automation, DevOps and the tools I work with.';
+
+export const metadata = pageMeta({
+  title: 'Ann Naser Nabil | The journal: automation, DevOps and tools',
+  description: DESCRIPTION,
+  path: '/',
+});
+
+const HOME_LD = {
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: `${SITE_URL}/`,
+      name: SITE_NAME,
+      alternateName: 'The journal · nabil.iam.bd',
+      description: DESCRIPTION,
+      inLanguage: 'en',
+      author: { '@id': PERSON_ID },
+      publisher: { '@id': ORG_ID },
+      hasPart: { '@id': BLOG_ID },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/search/?q={search_term_string}` },
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${SITE_URL}/#profilepage`,
+      url: `${SITE_URL}/`,
+      name: 'Ann Naser Nabil · The journal',
+      description: DESCRIPTION,
+      isPartOf: { '@id': WEBSITE_ID },
+      mainEntity: { '@id': PERSON_ID },
+      about: { '@id': PERSON_ID },
+      primaryImageOfPage: { '@type': 'ImageObject', url: SITE_IMAGE.url, width: SITE_IMAGE.width, height: SITE_IMAGE.height },
+      inLanguage: 'en',
+    },
+  ],
+};
 
 export default async function HomePage() {
   const featuredPosts = getFeaturedPosts(3);
@@ -14,6 +58,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen">
+      <JsonLd data={HOME_LD} />
       {/* Hero Section - Personal Branding Focus */}
       <section className="nb-hero border-b border-surface-border">
         <div className="container mx-auto px-4 pt-16 pb-16 md:pt-24 md:pb-24">

@@ -1,8 +1,31 @@
 import { Github, Twitter, Linkedin, Mail } from 'lucide-react';
+import JsonLd from '@/components/JsonLd';
+import { pageMeta, PERSON_ID, SITE_URL, WEBSITE_ID } from '@/lib/seo';
+
+const DESCRIPTION = 'About this journal and its author, Ann Naser Nabil: a researcher and AI systems builder in Dhaka who works where economics meets language.';
+
+export const metadata = pageMeta({
+  title: 'About this journal | Ann Naser Nabil',
+  description: DESCRIPTION,
+  path: '/about/',
+  type: 'profile',
+});
+
+const LD = {
+  '@type': 'AboutPage',
+  '@id': `${SITE_URL}/about/`,
+  url: `${SITE_URL}/about/`,
+  name: 'About this journal',
+  description: DESCRIPTION,
+  isPartOf: { '@id': WEBSITE_ID },
+  about: { '@id': PERSON_ID },
+  mainEntity: { '@id': PERSON_ID },
+};
 
 export default function AboutPage() {
   return (
     <div className="min-h-screen">
+      <JsonLd data={LD} />
       {/* Header */}
       <section className="border-b border-surface-border">
         <div className="container mx-auto px-4 py-12 md:py-16">
