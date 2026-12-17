@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { PostMeta } from '@/types/blog';
@@ -31,8 +32,18 @@ export function TagStamp({ tag, className }: { tag: string; className?: string }
   );
 }
 
-const fallback = (title: string) =>
-  'https://placehold.co/1200x630/1B1F2A/F2E2A2?text=' + encodeURIComponent(title.substring(0, 30));
+/** The cover image; if it is missing or fails to load, the title is set on the plate instead (no third-party placeholder). */
+function Cover({ src, title, lazy }: { src?: string; title: string; lazy?: boolean }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) {
+    return (
+      <span className="flex h-full items-center justify-center p-6 text-center nb-h3 line-clamp-3" style={{ color: 'var(--text-tertiary)' }}>
+        {title}
+      </span>
+    );
+  }
+  return <img src={src} alt="" loading={lazy ? 'lazy' : undefined} onError={() => setFailed(true)} />;
+}
 
 function Meta({ date, readingTime }: { date: string; readingTime: number }) {
   return (
@@ -53,7 +64,7 @@ export default function PostCard({ post, variant = 'default' }: PostCardProps) {
       <article className="gs-plate nb-card nb-card--feature">
         {imagePath && (
           <Link href={`/blog/${slug}`} className="nb-card__cover md:w-1/2 md:border-b-0 md:border-r" tabIndex={-1} aria-hidden="true">
-            <img src={imagePath} alt="" onError={(e) => { e.currentTarget.src = fallback(title); }} />
+            <Cover src={imagePath} title={title} />
           </Link>
         )}
         <div className="flex flex-col gap-4 p-6 md:p-8 md:w-1/2">
@@ -90,18 +101,7 @@ export default function PostCard({ post, variant = 'default' }: PostCardProps) {
   return (
     <article className="gs-plate nb-card">
       <Link href={`/blog/${slug}`} className="nb-card__cover" tabIndex={-1} aria-hidden="true">
-        {imagePath ? (
-          <img
-            src={imagePath}
-            alt=""
-            loading="lazy"
-            onError={(e) => { e.currentTarget.src = fallback(title); }}
-          />
-        ) : (
-          <span className="flex h-full items-center justify-center p-6 text-center nb-h3 line-clamp-3" style={{ color: 'var(--text-tertiary)' }}>
-            {title}
-          </span>
-        )}
+        <Cover src={imagePath} title={title} lazy />
       </Link>
 
       <div className="flex flex-col flex-grow gap-3 p-5">
