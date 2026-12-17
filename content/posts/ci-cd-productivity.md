@@ -2,7 +2,7 @@
 title: 'CI/CD: The Ultimate Productivity Hack for Teams'
 date: '2026-03-26'
 tags: ['CI/CD', 'DevOps', 'Automation', 'Team Productivity']
-excerpt: 'Continuous Integration and Continuous Deployment are more than just buzzwords—they are the engines of modern software delivery. Learn how to build pipelines that ship code faster, safer, and with confidence.'
+excerpt: 'Continuous Integration and Continuous Deployment are more than just buzzwords | they are the engines of modern software delivery. Learn how to build pipelines that ship code faster, safer, and with confidence.'
 coverImage: '/images/posts/ci-cd-productivity.png'
 author: 'Ann Naser Nabil'
 ---
